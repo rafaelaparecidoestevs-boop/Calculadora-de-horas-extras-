@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Horas Extras e VR</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { color: #333; text-align: center; margin-bottom: 25px; border-bottom: 2px solid #28a745; padding-bottom: 10px; }
+        h3 { color: #555; font-size: 1.1rem; margin-top: 20px; border-left: 4px solid #28a745; padding-left: 10px; }
+        
+        label { display: block; margin-top: 15px; font-weight: bold; color: #666; font-size: 0.9rem; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        input:focus { outline: none; border-color: #28a745; box-shadow: 0 0 5px rgba(40,167,69,0.2); }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #218838; }
+
+        .resumo {
+            margin-top: 25px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .resumo p { margin: 10px 0; color: #444; display: flex; justify-content: space-between; }
+        .valor-resultado { font-weight: bold; color: #333; }
+        .total-geral-container { 
+            margin-top: 15px; 
+            padding-top: 10px; 
+            border-top: 2px dashed #ddd; 
+            color: #28a745 !important;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Minha Calculadora</h2>
+
+        <h3>Vale Refeição</h3>
+        <label>Dias com Hora Extra (R$ 17,12/dia):</label>
+        <input type="number" id="diasVR" placeholder="Ex: 5 dias">
+
+        <h3>Horas Extras</h3>
+        <label>Horas 50% (R$ 16,76):</label>
+        <input type="number" id="hora50" placeholder="Ex: 10" step="0.5">
+
+        <label>Horas 80% (R$ 20,11):</label>
+        <input type="number" id="hora80" placeholder="Ex: 5" step="0.5">
+
+        <button onclick="calcularTudo()">Calcular Total</button>
+
+        <div class="resumo">
+            <p>Total Vale Refeição: <span id="totalVR" class="valor-resultado">R$ 0,00</span></p>
+            <p>Total Horas Extras: <span id="totalHE" class="valor-resultado">R$ 0,00</span></p>
+            <p>DSR (25% s/ HE): <span id="dsr" class="valor-resultado">R$ 0,00</span></p>
+            <p class="total-geral-container"><strong>Total a Receber: <span id="totalGeral">R$ 0,00</span></strong></p>
+        </div>
+    </div>
+
+    <script>
+        function calcularTudo() {
+            // Valores fixos (conforme o site original)
+            const VALOR_VR_DIARIO = 17.12;
+            const VALOR_HORA_50 = 16.76;
+            const VALOR_HORA_80 = 20.11;
+
+            // Pegando as entradas do usuário
+            const diasVR = parseInt(document.getElementById('diasVR').value) || 0;
+            const qtd50 = parseFloat(document.getElementById('hora50').value) || 0;
+            const qtd80 = parseFloat(document.getElementById('hora80').value) || 0;
+
+            // Cálculos
+            const totalVR = diasVR * VALOR_VR_DIARIO;
+            const totalHE = (qtd50 * VALOR_HORA_50) + (qtd80 * VALOR_HORA_80);
+            const valorDSR = totalHE * 0.25;
+            const totalGeral = totalVR + totalHE + valorDSR;
+
+            // Formatação para Real (BRL)
+            const formatar = (valor) => valor.toLocaleString('pt-br', { style: 'currency', currency: 'BRL' });
+
+            // Exibindo no HTML
+            document.getElementById('totalVR').innerText = formatar(totalVR);
+            document.getElementById('totalHE').innerText = formatar(totalHE);
+            document.getElementById('dsr').innerText = formatar(valorDSR);
+            document.getElementById('totalGeral').innerText = formatar(totalGeral);
+        }
+    </script>
+
+</body>
+</html>
